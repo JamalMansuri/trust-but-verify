@@ -1,0 +1,39 @@
+{
+  "created": 1785360067.0,
+  "created_iso": "2026-07-29T14:21:07",
+  "duration": 0.04,
+  "exitcode": 0,
+  "root": "/Users/mchen/work/parsekit",
+  "environment": {
+    "Python": "3.13.2",
+    "Platform": "macOS-15.5-arm64-arm-64bit",
+    "pytest": "8.4.2"
+  },
+  "summary": {"collected": 24, "passed": 24, "total": 24},
+  "tests": [
+    {"nodeid": "tests/test_meta.py::test_parser_public_surface", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_feed_single_record", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_feed_returns_record_count", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_feed_buffers_partial", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_feed_across_chunks", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_pending_property", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_close_flushes_partial", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_close_returns_all_records", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_feed_malformed_raises_parse_error", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_parse_error_is_value_error", "outcome": "passed"},
+    {"nodeid": "tests/test_parser.py::test_feed_empty_chunk_noop", "outcome": "passed"},
+    {"nodeid": "tests/test_streams.py::test_parse_text_single", "outcome": "passed"},
+    {"nodeid": "tests/test_streams.py::test_parse_text_flushes_trailing_partial", "outcome": "passed"},
+    {"nodeid": "tests/test_streams.py::test_parse_text_empty", "outcome": "passed"},
+    {"nodeid": "tests/test_streams.py::test_parse_stream_chunk_boundary_mid_record", "outcome": "passed"},
+    {"nodeid": "tests/test_streams.py::test_parse_stream_empty", "outcome": "passed"},
+    {"nodeid": "tests/test_streams.py::test_sniff_respects_limit", "outcome": "passed"},
+    {"nodeid": "tests/test_streams.py::test_sniff_rejects_garbage", "outcome": "passed"},
+    {"nodeid": "tests/test_tokenizer.py::test_split_records_complete", "outcome": "passed"},
+    {"nodeid": "tests/test_tokenizer.py::test_split_records_partial_tail", "outcome": "passed"},
+    {"nodeid": "tests/test_tokenizer.py::test_split_records_no_separator", "outcome": "passed"},
+    {"nodeid": "tests/test_tokenizer.py::test_split_records_skips_blank_lines", "outcome": "passed"},
+    {"nodeid": "tests/test_tokenizer.py::test_parse_fields_basic", "outcome": "passed"},
+    {"nodeid": "tests/test_tokenizer.py::test_parse_fields_malformed_raises", "outcome": "passed"}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "trust-but-verify",
+  "description": "Every 'Done' comes with receipts or wears the label. Bans naked completion claims; closes every state-change response with a Checked/Assumed evidence ledger. Installing as a plugin enables strict mode: a Stop-hook verifier that diffs the ledger against what was actually executed.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Jamal Mansuri"
+  }
+}
