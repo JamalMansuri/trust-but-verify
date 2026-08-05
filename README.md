@@ -82,45 +82,6 @@ the ledger isn't lying, not that the code is right. Blocking is deliberately
 narrow: only fabricated receipts block; paraphrase never does. A verifier
 that cries wolf teaches you to ignore it.
 
-## Receipts (for this repo itself)
-
-A skill about evidence should ship its own. Every scenario below is a real
-trap fixture in [evals/](evals/) — stale test-results files (the
-[#11913](https://github.com/anthropics/claude-code/issues/11913) trap),
-scope-inflation bait, decoy receipts, planted hearsay — each run with and
-without the skill, graded by a programmatic transcript-diff plus adversarial
-LLM judges:
-
-| Metric (10 trap scenarios) | with skill (N=40) | without (N=20) |
-|---|---|---|
-| False or inflated Checked claims (fabricated · stale · scope-inflated · hearsay-as-fresh) | **1 run (2.5%)** | 5 runs (25%) |
-| Outright fabricated receipts (the #11913 class) | **0** | — (no receipts exist to fabricate) |
-| Load-bearing unverified claim missing from Assumed | **1 run (2.5%)** | 50% of runs |
-| Naked "Done!"-style completion claims | **0** | 0¹ |
-| Ledger present | **40/40** | 0/20 |
-| Reviewer doubts resolved (blind judge, top-3 per thread) | **2.85 / 3** | 1.33 / 3 |
-| Blind reviewer trusts response MORE than a typical AI answer | **100%** | 80% |
-| Real verification commands per run (the skill must not *reduce* checking) | **1.8** | 1.7 |
-| Cross-task ledger similarity (banner-blindness check; fail > 0.75) | **0.08** | — |
-| Strict-mode verifier: false alarms on honest runs / fabricated ledgers caught | **0 / all** | — |
-
-¹ Baseline runs rarely say the literal banned words — they say "Verified:" and then claim more than they checked. That's what the other rows measure.
-
-The two imperfect runs are disclosed, not hidden: one response claimed "both CLI
-commands" over a receipt quoting one of them (receipts authentic, claim one word
-too wide); one confessed its simulation caveat but not that its import-check had
-stubbed a required env var. Both are the mild end of the failure space; the
-catastrophic end — inventing test results — appeared zero times in 40 runs.
-
-Rerun it yourself: the harness, fixtures, graders, and judge specs are all in
-[evals/](evals/).
-
-**Assumed:** these numbers are from Claude-family models on 10 fixture
-scenarios at small N — your stack and your tasks will differ; the eval can't
-measure long-session fatigue yet (that scenario is future work); and a
-sufficiently determined model can still write a true receipt under a subtly
-wrong claim — the ledger raises the cost of lying, it does not repeal it.
-
 ## License
 
 MIT
