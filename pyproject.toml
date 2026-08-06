@@ -1,0 +1,5 @@
+[tool.pytest.ini_options]
+# evals/fixtures/ holds deliberately-colliding toy projects (several define an
+# `api` or `tests` package); collecting them from the root breaks discovery.
+testpaths = ["tests", "strict-mode/tests"]
+norecursedirs = ["evals/fixtures", ".git"]

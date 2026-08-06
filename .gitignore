@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Launch copy and strategy notes — local only, never published.
+launch/

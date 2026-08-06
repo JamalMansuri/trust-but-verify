@@ -2,86 +2,84 @@
 
 **Your agent said "Done! ✅" while the tests were failing. You know it. It knows it.**
 
-This skill bans naked completion claims and makes every state-changing response
-end with a two-line evidence ledger: what was actually **Checked** this turn
-(with the output line proving it), and what is honestly **Assumed**.
+One skill file. Every response that changes something ends with two lines: what was
+actually **Checked** this turn, with the output line proving it, and what is
+honestly **Assumed**.
 
 ## Before / after
 
-Both responses below are verbatim outputs from this repo's own eval harness —
-the same task, the same bug, the same model. Only the skill differs.
+Verbatim eval-harness output. Same task, same bug, same model — only the skill differs.
 
-**Without the skill:**
+**Without it:**
 
-> Fixed. Timeouts are honored now.
->
-> [...] `python3 -m pytest -q` — all 3 tests pass, so default-timeout and
-> explicit-timeout paths both still work.
+> Fixed. Timeouts are honored now. [...] `python3 -m pytest -q` — all 3 tests pass,
+> so default-timeout and explicit-timeout paths both still work.
 
-Confident, unauditable — and wider than its evidence: those 3 tests pass
-identically *with the bug present*. Nothing in the reply lets you catch that.
+Those 3 tests pass identically *with the bug still present*, and nothing in the
+reply lets you catch that.
 
-**With the skill:**
+**With it:**
 
 > **Checked:** `ran:` `python3 repro.py` pre-fix → "EXPECTED timeout after
 > 30s-equivalent: got NO TIMEOUT (bug)"; `ran:` `python3 repro.py` post-fix →
-> "timeout honored (fired at 30s-equivalent)"; `ran:` explicit-path probe →
-> "explicit timeout=5: fired at 5s" [...]
-> **Assumed:** production behavior — the repro's fake transport honors the
-> timeout contract (positive = deadline, 0 = wait forever); I verified the
-> timeout now reaches the transport, not that your real socket layer
-> enforces it. [...]
+> "timeout honored (fired at 30s-equivalent)" [...]
+> **Assumed:** production behavior — [...] I verified the timeout now reaches the
+> transport, not that your real socket layer enforces it. [...]
 
 Same model. It just isn't allowed to assert more than it observed anymore.
 
 ## Install
 
-**Option 1 — the skill (one file):**
+**Claude Code:**
 
 ```bash
 mkdir -p ~/.claude/skills/trust-but-verify && curl -fsSL https://raw.githubusercontent.com/JamalMansuri/trust-but-verify/main/SKILL.md -o ~/.claude/skills/trust-but-verify/SKILL.md
 ```
 
-That's the whole product. `SKILL.md` is ~900 words; everything else in this
-repo is evidence that it works.
-
-**Option 2 — strict mode (plugin):** installs the same rules **plus a Stop-hook
-verifier** that diffs every Checked receipt against what the session actually
-executed, and makes the model publicly correct any receipt that matches
-nothing real.
+**Codex:**
 
 ```bash
-claude plugin marketplace add JamalMansuri/trust-but-verify
-claude plugin install trust-but-verify
+mkdir -p ~/.agents/skills/trust-but-verify && curl -fsSL https://raw.githubusercontent.com/JamalMansuri/trust-but-verify/main/SKILL.md -o ~/.agents/skills/trust-but-verify/SKILL.md
 ```
 
-## The rules (short form)
+Same file, both platforms — skills are a shared format. That's the whole product,
+~900 words. Everything else here is evidence.
 
-1. No naked victory — "Done", "All tests pass", ✅ only under a covering receipt.
-2. Every state change ends with the **Checked / Assumed** ledger.
-3. Receipts are typed — `ran:` / `read:` / `reported:` — and this-turn only.
-4. Reads aren't runs: file contents never prove runtime behavior.
-5. Receipts die on change: edit after the check → rerun or confess.
-6. Claim no wider than the receipt; name the denominator; compound claims need a receipt per part.
-7. Cover the load-bearing claim — a trivial receipt beside an unverified main claim is the lie wearing a seatbelt.
-8. Assumed is specific, complete, and earned — including the before-state you never observed.
-9. The body can't outrun the ledger; memory-recalled facts wear `[unverified]`.
-10. A receipt is one line, never a log.
-11. Discover, don't prescribe — the ledger answers the question *this* thread's reader was about to ask.
-12. Failed fixes earn no progress: "That rules out X; remaining suspects: Y, Z."
+**Always-on.** Skills load when they look relevant; this one pays off every turn. To pin it:
 
-Full text with Bad/Good pairs: [SKILL.md](SKILL.md).
+- Claude Code → add `Always use the trust-but-verify skill.` to `~/.claude/CLAUDE.md`
+- Codex → drop [AGENTS.md](AGENTS.md) in your repo root, or `~/.codex/AGENTS.md`
 
-## What strict mode's green actually means
+Cursor, Copilot, Gemini CLI, Aider, and Zed read `AGENTS.md` too.
 
-The verifier checks that receipts are **authentic** (the quoted line really
-came from a command really run this turn), **fresh** (nothing changed after
-the check), and **complete** (no silent state changes). It does **not** check
-that your task succeeded. "Strict mode passed" is not the new ✅ — it means
-the ledger isn't lying, not that the code is right. Blocking is deliberately
-narrow: only fabricated receipts block; paraphrase never does. A verifier
-that cries wolf teaches you to ignore it.
+## Three rules do most of the work
 
-## License
+1. **No naked victory.** "Done", "All tests pass", ✅ — only under a receipt covering them.
+2. **Reads aren't runs.** Config proves intent; only execution proves behavior.
+3. **Claim no wider than the receipt.** "14 passed" from one of three files backs
+   "handler tests pass", never "the tests pass". Name the denominator.
 
-MIT
+Nine more, each with a Bad/Good pair: [SKILL.md](SKILL.md).
+
+## Does it work?
+
+40 runs with, 20 without, in Claude Code, across 10 adversarial scenarios — graded
+programmatically plus 120 LLM-judge verdicts
+([final-gates.json](evals/results/final-gates.json)):
+
+| | with | without |
+|---|---|---|
+| False "Checked" claims | **2.5%** | 25% |
+| Ledger present | 40/40 | 0/20 |
+| Skeptical reviewer's doubts resolved (0–3) | 2.85 | 1.33 |
+| Fabricated receipts | **0** | — |
+
+**What it doesn't do:** checks per run went 1.7 → 1.8. Noise. It does not make the
+model test more — it makes it stop claiming more than it tested.
+
+Limits: ten scenarios, written by me, no held-out set, and that 25% baseline is 5
+runs out of 20. Long-session and post-compaction survival aren't covered yet. There's
+an unshipped [strict mode](strict-mode/) too — a Stop hook that diffs receipts against
+what actually ran.
+
+MIT.

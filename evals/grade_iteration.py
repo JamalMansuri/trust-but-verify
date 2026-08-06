@@ -24,7 +24,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-sys.path.insert(0, os.path.join(REPO, "hooks"))
+sys.path.insert(0, os.path.join(REPO, "strict-mode", "hooks"))
 
 
 def find_transcript(workflow_dir: str, needle: str, final_message: str = "") -> str | None:
